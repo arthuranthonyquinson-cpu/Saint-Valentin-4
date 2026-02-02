@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Rithusha 💖</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c1, #ffe6f0);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 35px 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  .bear {
+    font-size: 60px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #oui {
+    background: #ff4d79;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255,77,121,0.4);
+  }
+
+  #oui:hover {
+    transform: scale(1.08);
+  }
+
+  #non {
+    background: #eee;
+    color: #555;
+    position: absolute;
+  }
+
+  .hearts span {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+
+  .yay {
+    font-size: 38px;
+    color: #ff4d79;
+    animation: pop 0.6s ease forwards;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="bear">🐻💘</div>
+  <h1>Rithusha, veux-tu être ma Valentine ? 💖</h1>
+  <div class="buttons">
+    <button id="oui">Oui 💕</button>
+    <button id="non">Non 😢</button>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+  const nonBtn = document.getElementById("non");
+
+  // bouton "Non" qui fuit la souris 😈
+  nonBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    nonBtn.style.left = x + "px";
+    nonBtn.style.top = y + "px";
+  });
+
+  // effet quand on clique sur "Oui" 💖
+  document.getElementById("oui").onclick = () => {
+    document.getElementById("card").innerHTML =
+      "<div class='yay'>OUIIII 🎉💖<br>Rithusha a dit OUI 😍</div>";
+
+    // pluie de cœurs ❤️
+    const hearts = document.getElementById("hearts");
+    for (let i = 0; i < 40; i++) {
+      const span = document.createElement("span");
+      span.innerHTML = "❤️";
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = 3 + Math.random() * 3 + "s";
+      hearts.appendChild(span);
+    }
+  };
+</script>
+
+</body>
+</html>
